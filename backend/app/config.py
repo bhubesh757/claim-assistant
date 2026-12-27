@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     anthropic_model: str = "claude-haiku-5-5"
     llm_timeout_s: float = 120.0
     gemini_api_key: str | None = None         # sent only in the x-goog-api-key header
-    gemini_model: str = "gemini-3.8-flash"    # stable Flash per ai.google.dev model list (Dec 2026)
+    gemini_model: str = "gemini-3.5-flash-lite"  # stable Flash-Lite (aistudio.google.com/docs/models, Dec 2026); used for drafts and vision
     gemini_url: str = "https://generativelanguage.googleapis.com/v1beta"
 
     # Seeded demo user (created by app.db.seed if missing)
