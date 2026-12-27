@@ -1,0 +1,40 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: claim
+          POSTGRES_PASSWORD: claim
+          POSTGRES_DB: claimassist_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U claim" --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL_BACKEND: postgresql://claim:claim@127.0.0.1:5432/claimassist_test
+      TEST_DATABASE_URL_RAG: postgresql://claim:claim@127.0.0.1:5432/claimassist_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.12
+      - run: uv run pytest -q -m "not ollama"
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build

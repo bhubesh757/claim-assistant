@@ -1,0 +1,50 @@
+{"finding": {"damage_class": "dent", "severity": "minor"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.1", "STD-2025-3.7"]}
+{"finding": {"damage_class": "dent", "severity": "severe"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.1", "STD-2025-2.4"]}
+{"finding": {"damage_class": "scratch", "severity": "minor"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.2", "STD-2025-3.7"]}
+{"finding": {"damage_class": "scratch", "severity": "moderate"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.2"]}
+{"finding": {"damage_class": "crack", "severity": "moderate"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.3"]}
+{"finding": {"damage_class": "crack", "severity": "severe"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.3", "STD-2025-2.4"]}
+{"finding": {"damage_class": "glass_shatter", "severity": "severe"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.4", "STD-2025-4.2"]}
+{"finding": {"damage_class": "glass_shatter", "severity": "minor"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.4", "STD-2025-4.2"]}
+{"finding": {"damage_class": "lamp_broken", "severity": "moderate"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.5"]}
+{"finding": {"damage_class": "lamp_broken", "severity": "minor"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.5"]}
+{"finding": {"damage_class": "tire_flat", "severity": "minor"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.6", "STD-2025-5.2"]}
+{"finding": {"damage_class": "tire_flat", "severity": "moderate"}, "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.6", "STD-2025-5.2"]}
+{"finding": {"damage_class": "dent", "severity": "minor"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.1", "PLUS-2025-3.7"]}
+{"finding": {"damage_class": "dent", "severity": "severe"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.1", "PLUS-2025-2.4"]}
+{"finding": {"damage_class": "scratch", "severity": "minor"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.2", "PLUS-2025-3.7"]}
+{"finding": {"damage_class": "scratch", "severity": "moderate"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.2"]}
+{"finding": {"damage_class": "crack", "severity": "moderate"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.3"]}
+{"finding": {"damage_class": "crack", "severity": "severe"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.3", "PLUS-2025-2.4"]}
+{"finding": {"damage_class": "glass_shatter", "severity": "severe"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.4", "PLUS-2025-4.2", "PLUS-2025-8.1"]}
+{"finding": {"damage_class": "glass_shatter", "severity": "minor"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.4", "PLUS-2025-4.2", "PLUS-2025-8.1"]}
+{"finding": {"damage_class": "lamp_broken", "severity": "moderate"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.5"]}
+{"finding": {"damage_class": "lamp_broken", "severity": "minor"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.5"]}
+{"finding": {"damage_class": "tire_flat", "severity": "minor"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.6", "PLUS-2025-5.2", "PLUS-2025-8.2"]}
+{"finding": {"damage_class": "tire_flat", "severity": "moderate"}, "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.6", "PLUS-2025-5.2", "PLUS-2025-8.2"]}
+{"question": "What is the excess for a windscreen replacement?", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-4.2"]}
+{"question": "Is there an excess for windscreen replacement?", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-4.2", "PLUS-2025-8.1"]}
+{"question": "Is a flat tyre from a nail covered if nothing else was damaged?", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.6", "STD-2025-5.2"]}
+{"question": "Is a puncture from a pothole covered?", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-8.2", "PLUS-2025-3.6"]}
+{"question": "How much excess for a tire claim?", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-4.4"]}
+{"question": "How much is the compulsory excess?", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-4.1"]}
+{"question": "How much is the deductible on each claim?", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-4.1"]}
+{"question": "Damage was there before the policy started, can we pay?", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-5.3"]}
+{"question": "Old rusty dent that was never repaired", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-5.3", "PLUS-2025-5.1"]}
+{"question": "Paint fading and rust on the door", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-5.1"]}
+{"question": "Which photos must the customer send?", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-6.2"]}
+{"question": "The photos are blurry and do not show the damage", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-6.2"]}
+{"question": "The customer edited the photos to exaggerate the damage", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-7.1"]}
+{"question": "How long does the customer have to report an incident?", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-6.1"]}
+{"question": "Car was keyed in a car park by someone", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-2.3", "STD-2025-3.2"]}
+{"question": "Headlight bulb stopped working", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-5.4", "STD-2025-3.5"]}
+{"question": "A collision dented the door, scratched the wing and broke a tail lamp: how many excesses?", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-4.3"]}
+{"question": "Repair costs more than the car is worth", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-2.4"]}
+{"question": "Can the customer use their own garage for repairs?", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-6.4"]}
+{"question": "Who decides whether the claim is paid?", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-6.3", "STD-2025-6.5"]}
+{"question": "Tyre worn below the legal tread depth", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-5.2", "PLUS-2025-5.1", "PLUS-2025-5.6"]}
+{"question": "Customer kept driving on a flat tyre and damaged the wheel", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-7.2"]}
+{"question": "Small scratch about 10 mm long on the bumper", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-3.7"]}
+{"question": "Cracked bumper with a broken mounting point", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-3.3"]}
+{"question": "Does a glass-only claim affect the no-claims discount?", "policy_version": "PLUS-2025", "expected_clause_ids": ["PLUS-2025-8.1"]}
+{"question": "Damage while racing on a track day", "policy_version": "STD-2025", "expected_clause_ids": ["STD-2025-5.5"]}

@@ -1,0 +1,73 @@
+# Claim assistant on nova. Project name: claimassist. Secrets live in deploy/nova/.env on nova only.
+# Host networking: the containers reach Postgres (127.0.0.1:5434) and the host's Ollama (127.0.0.1:11434).
+name: claimassist
+x-app: &app
+  image: claimassist-backend:latest
+  build:
+    context: ../../backend
+  restart: unless-stopped
+  network_mode: host
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://claim:${POSTGRES_PASSWORD}@127.0.0.1:5434/claimassist
+    OLLAMA_URL: http://127.0.0.1:11434
+    PORT: "8700"
+  volumes:
+    - storage:/app/storage
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: claim
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: claimassist
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=40"]
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U claim -d claimassist"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    <<: *app
+    command: ["sh", "-c", "python -m app.db migrate && python -m app.db seed && exec uvicorn app.main:app --host 127.0.0.1 --port 8700 --workers 1 --proxy-headers"]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8700/healthz')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    stop_grace_period: 150s
+    mem_limit: 384m
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # Public HTTPS URL for the GitHub Pages frontend (free Cloudflare quick tunnel; URL changes on restart).
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    network_mode: host
+    command: ["tunnel", "--no-autoupdate", "--url", "http://127.0.0.1:8700", "--metrics", "127.0.0.1:20241"]
+    mem_limit: 128m
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  storage:
