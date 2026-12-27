@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     job_poll_seconds: float = 2.0
     job_lock_timeout_s: int = 600
 
+    # Vision
+    vision_provider: str = "stub"             # stub | gemini
+    vision_model: str | None = None           # defaults to gemini_model
+
     # RAG / LLM
     ollama_url: str = "http://127.0.0.1:11434"
     embed_model: str = "nomic-embed-text"
